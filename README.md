@@ -143,7 +143,7 @@ http://localhost:8000/api/v1
 
 **cURL Example:**
 ```bash
-curl -X POST http://localhost:3000/api/v1/product \
+curl -X POST http://localhost:8000/api/v1/product \
   -H "Content-Type: application/json" \
   -d '{
     "title": "iPhone 17",
@@ -195,7 +195,7 @@ curl -X POST http://localhost:3000/api/v1/product \
 
 **cURL Example:**
 ```bash
-curl -X PUT http://localhost:3000/api/v1/product/meta-data \
+curl -X PUT http://localhost:8000/api/v1/product/meta-data \
   -H "Content-Type: application/json" \
   -d '{
     "productId": 1081,
@@ -308,7 +308,7 @@ http://localhost:8000/api/v1/search/product?query=accha%20phone
 ### Typo Handling
 ```bash
 # Misspelled "iPhone"
-http://localhost:3000/api/v1/search/product?query=Ifone%2016
+http://localhost:8000/api/v1/search/product?query=Ifone%2016
 
 # Misspelled "Samsung"
 http://localhost:8000/api/v1/search/product?query=samsng%20galaxy
@@ -513,7 +513,7 @@ http://localhost:8000/api/v1/search/product?query=sasta%20phone
 ```
 
 4. **PUT Update Metadata**
-   - URL: `http://localhost:3000/api/v1/product/meta-data`
+   - URL: `http://localhost:8000/api/v1/product/meta-data`
    - Headers: `Content-Type: application/json`
    - Body (raw JSON):
 ```json
@@ -529,18 +529,18 @@ http://localhost:8000/api/v1/search/product?query=sasta%20phone
 ### Using cURL
 ```bash
 # Health check
-curl http://localhost:3000/health
+curl http://localhost:8000/health
 
 # Search
-curl "http://localhost:3000/api/v1/search/product?query=iPhone"
+curl "http://localhost:8000/api/v1/search/product?query=iPhone"
 
 # Create product
-curl -X POST http://localhost:3000/api/v1/product \
+curl -X POST http://localhost:8000/api/v1/product \
   -H "Content-Type: application/json" \
   -d '{"title":"Test Phone","description":"Test","rating":4.0,"stock":10,"price":20000,"mrp":25000}'
 
 # Update metadata
-curl -X PUT http://localhost:3000/api/v1/product/meta-data \
+curl -X PUT http://localhost:8000/api/v1/product/meta-data \
   -H "Content-Type: application/json" \
   -d '{"productId":1,"Metadata":{"ram":"8GB"}}'
 ```
@@ -630,7 +630,7 @@ Or kill the process using port 8000:
 lsof -ti:8000 | xargs kill -9
 
 # On Windows
-netstat -ano | findstr :3000
+netstat -ano | findstr :8000
 taskkill /PID <PID> /F
 ```
 
